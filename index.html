@@ -25,6 +25,84 @@
     <link href="css/style.css" rel="stylesheet">
     <!-- Enhancements: loader, back-to-top, motion -->
     <link href="css/enhance.css?v=1" rel="stylesheet">
+    <!-- Featured project card -->
+    <style>
+        .featured-project {
+            background: #f7faf9;
+            border: 1px solid #e6f4f1;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+        .featured-project .portfolio-thumb {
+            position: relative;
+            height: 320px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #f0f2f4;
+        }
+        .featured-project .portfolio-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+        .featured-tag {
+            display: inline-block;
+            font-family: "Outfit", "Roboto", sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #089e86;
+            background: #e6f8f4;
+            border-radius: 999px;
+            padding: 0.45rem 0.8rem;
+            margin-bottom: 0.85rem;
+        }
+        .featured-project h3 {
+            font-family: "Outfit", "Roboto", sans-serif;
+            color: #212529;
+        }
+        .featured-stack {
+            font-size: 0.9rem;
+            color: #089e86;
+        }
+        .featured-project p {
+            color: #6c757d;
+            margin-bottom: 1.1rem;
+        }
+        .featured-project .featured-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(11, 206, 175, 0.88);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .featured-project:hover .featured-overlay,
+        .featured-project .featured-overlay:focus {
+            opacity: 1;
+        }
+        @media (max-width: 991.98px) {
+            .featured-project .portfolio-thumb {
+                height: 240px;
+            }
+        }
+        @media (max-width: 575.98px) {
+            .featured-project {
+                padding: 1rem;
+            }
+            .featured-project .portfolio-thumb {
+                height: 185px;
+            }
+            .featured-project h3 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
 </head>
 
 <body data-spy="scroll" data-target=".navbar" data-offset="51">
@@ -526,6 +604,39 @@
 
 
             </ul>
+            <!-- Featured project: Dakkan -->
+            <div class="featured-project reveal mb-4">
+                <div class="row align-items-center">
+                    <div class="col-lg-7 mb-3 mb-lg-0">
+                        <div class="portfolio-thumb">
+                            <img src="img/dakkan-store.jpg"
+                                alt="دكان (Dakkan) storefront home page with the hero section and product categories">
+                            <a class="featured-overlay" href="https://balanced-communication-production-c8fdc414.up.railway.app/"
+                                target="_blank" rel="noopener" aria-label="Open the Dakkan live demo">
+                                <i class="fa fa-external-link-alt text-white" style="font-size: 1.75rem;"
+                                    aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <span class="featured-tag">Featured project</span>
+                        <h3 class="mb-2">دكان (Dakkan): Full-Stack <span style="white-space: nowrap;">E-commerce</span></h3>
+                        <p class="featured-stack mb-2">React 19 &middot; Vite &middot; TypeScript &middot; Spring Boot 4 &middot; JWT</p>
+                        <p>An Arabic RTL store I built end to end: React 19, Vite and TypeScript on the front, Spring
+                            Boot 4 (Java 17) with JWT auth on the back. Catalog filtering and faceted search run on the
+                            server, with a cart and an admin dashboard for products, categories and orders. It runs on
+                            a seeded catalog, so it is a demo rather than a live shop.</p>
+                        <div class="d-flex flex-wrap">
+                            <a class="btn btn-primary mr-2 mb-2"
+                                href="https://balanced-communication-production-c8fdc414.up.railway.app/"
+                                target="_blank" rel="noopener">Live demo</a>
+                            <a class="btn btn-outline-primary mb-2"
+                                href="https://github.com/AhmedWal7d/Full-Stack-ecommerce1" target="_blank"
+                                rel="noopener">Code on GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <div class="tab-content mt-5" id="pills-tabContent">
                 <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
                     <div class="container">
