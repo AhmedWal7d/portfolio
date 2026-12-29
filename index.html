@@ -117,8 +117,8 @@
             }
         }
 
-        /* Project filters */
-        .portfolio-filters {
+        /* Project + skill filters */
+        .filter-bar {
             display: flex;
             flex-direction: column;
             gap: .6rem;
@@ -164,7 +164,8 @@
             color: #fff;
         }
 
-        [data-project-card].is-filtered-out {
+        [data-project-card].is-filtered-out,
+        [data-skill-card].is-filtered-out {
             display: none !important;
         }
     </style>
@@ -434,9 +435,18 @@
                 <h1 class="position-absolute text-uppercase text-primary">My Skills</h1>
             </div>
 
+            <div class="filter-bar" id="skill-filters">
+                <div class="filter-row" role="group" aria-label="Filter skills by stack">
+                    <span class="filter-label">Stack</span>
+                    <button type="button" class="filter-btn is-active" data-filter-group="stack" data-filter-value="all" aria-pressed="true">All</button>
+                    <button type="button" class="filter-btn" data-filter-group="stack" data-filter-value="node" aria-pressed="false">Node</button>
+                    <button type="button" class="filter-btn" data-filter-group="stack" data-filter-value="java" aria-pressed="false">Java</button>
+                </div>
+            </div>
+
             <div class="container">
                 <div class="row reveal">
-                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
+                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3" data-skill-card data-stack="both">
 
                         <div class="skill-card boxshado">
                             <div class="d-flex">
@@ -450,7 +460,7 @@
 
                         </div>
                     </div>
-                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
+                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3" data-skill-card data-stack="both">
 
                         <div class="skill-card boxshado">
                             <div class="d-flex">
@@ -464,7 +474,7 @@
 
                         </div>
                     </div>
-                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
+                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3" data-skill-card data-stack="node">
 
                         <div class="skill-card boxshado">
                             <div class="d-flex">
@@ -478,7 +488,7 @@
 
                         </div>
                     </div>
-                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
+                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3" data-skill-card data-stack="both">
 
                         <div class="skill-card boxshado">
                             <div class="d-flex">
@@ -492,7 +502,7 @@
 
                         </div>
                     </div>
-                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
+                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3" data-skill-card data-stack="both">
 
                         <div class="skill-card boxshado">
                             <div class="d-flex">
@@ -506,7 +516,7 @@
 
                         </div>
                     </div>
-                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
+                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3" data-skill-card data-stack="both">
 
                         <div class="skill-card boxshado">
                             <div class="d-flex">
@@ -520,7 +530,7 @@
 
                         </div>
                     </div>
-                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
+                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3" data-skill-card data-stack="node">
 
                         <div class="skill-card boxshado">
                             <div class="d-flex">
@@ -534,7 +544,7 @@
 
                         </div>
                     </div>
-                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
+                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3" data-skill-card data-stack="node">
 
                         <div class="skill-card boxshado">
                             <div class="d-flex">
@@ -549,7 +559,7 @@
                         </div>
                     </div>
 
-                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
+                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3" data-skill-card data-stack="both">
 
                         <div class="skill-card boxshado">
                             <div class="d-flex">
@@ -563,7 +573,7 @@
 
                         </div>
                     </div>
-                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
+                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3" data-skill-card data-stack="node">
 
                         <div class="skill-card boxshado">
                             <div class="d-flex">
@@ -577,7 +587,7 @@
 
                         </div>
                     </div>
-                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
+                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3" data-skill-card data-stack="both">
 
                         <div class="skill-card boxshado">
                             <div class="d-flex">
@@ -593,7 +603,7 @@
                     </div>
 
 
-                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
+                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3" data-skill-card data-stack="java">
 
                         <div class="skill-card boxshado">
                             <div class="d-flex">
@@ -606,7 +616,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
+                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3" data-skill-card data-stack="java">
 
                         <div class="skill-card boxshado">
                             <div class="d-flex">
@@ -619,7 +629,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
+                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3" data-skill-card data-stack="java">
 
                         <div class="skill-card boxshado">
                             <div class="d-flex">
@@ -632,7 +642,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
+                    <div class="col-lg-4 col-md-6 col-sm-12 mt-3" data-skill-card data-stack="java">
 
                         <div class="skill-card boxshado">
                             <div class="d-flex">
@@ -662,7 +672,7 @@
                 <h1 class="position-absolute text-uppercase text-primary">My Portfolio</h1>
             </div>
 
-            <div class="portfolio-filters" id="portfolio-filters">
+            <div class="filter-bar" id="portfolio-filters">
                 <div class="filter-row" role="group" aria-label="Filter projects by backend">
                     <span class="filter-label">Backend</span>
                     <button type="button" class="filter-btn is-active" data-filter-group="backend" data-filter-value="all" aria-pressed="true">All</button>
@@ -1086,12 +1096,45 @@ function topFunction() {
     <script>
         (function () {
             var cards = Array.prototype.slice.call(document.querySelectorAll('[data-project-card]'));
-            var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+            var buttons = Array.prototype.slice.call(document.querySelectorAll('#portfolio-filters .filter-btn'));
             var state = { backend: 'all' };
 
             function matches(card) {
                 var backend = card.getAttribute('data-backend') || 'none';
                 return state.backend === 'all' || backend === state.backend || backend === 'none';
+            }
+
+            function apply() {
+                cards.forEach(function (card) {
+                    card.classList.toggle('is-filtered-out', !matches(card));
+                });
+            }
+
+            buttons.forEach(function (button) {
+                button.addEventListener('click', function () {
+                    var group = button.getAttribute('data-filter-group');
+                    state[group] = button.getAttribute('data-filter-value');
+                    buttons.forEach(function (other) {
+                        if (other.getAttribute('data-filter-group') === group) {
+                            var active = other === button;
+                            other.classList.toggle('is-active', active);
+                            other.setAttribute('aria-pressed', active ? 'true' : 'false');
+                        }
+                    });
+                    apply();
+                });
+            });
+        })();
+    </script>
+    <script>
+        (function () {
+            var cards = Array.prototype.slice.call(document.querySelectorAll('[data-skill-card]'));
+            var buttons = Array.prototype.slice.call(document.querySelectorAll('#skill-filters .filter-btn'));
+            var state = { stack: 'all' };
+
+            function matches(card) {
+                var stack = card.getAttribute('data-stack') || 'both';
+                return state.stack === 'all' || stack === state.stack || stack === 'both';
             }
 
             function apply() {
