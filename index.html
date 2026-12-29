@@ -1349,26 +1349,50 @@ function topFunction() {
             var cvLink = document.getElementById('cv-download');
             var aboutRole = document.getElementById('about-role');
 
-            function setHero(strings) {
-                var current = document.querySelector('.typed-text-output');
-                if (!current) { return; }
-                var fresh = document.createElement('h1');
-                fresh.className = current.className;
-                current.parentNode.replaceChild(fresh, current);
-                if (window.Typed) {
-                    new window.Typed(fresh, {
-                        strings: strings,
-                        typeSpeed: 65,
-                        backSpeed: 50,
-                        backDelay: 480,
-                        startDelay: 0,
-                        smartBackspace: true,
-                        loop: true,
-                        contentType: null
-                    });
-                } else {
-                    fresh.textContent = strings[0];
+            var heroEl = null;
+            var heroTimer = null;
+
+            function startTyping(strings) {
+                var index = 0;
+                var pos = 0;
+                var deleting = false;
+                clearTimeout(heroTimer);
+
+                function tick() {
+                    var text = strings[index % strings.length];
+                    if (!deleting) {
+                        pos++;
+                        heroEl.textContent = text.slice(0, pos);
+                        if (pos >= text.length) {
+                            deleting = true;
+                            heroTimer = setTimeout(tick, 1400);
+                            return;
+                        }
+                        heroTimer = setTimeout(tick, 65);
+                    } else {
+                        pos--;
+                        heroEl.textContent = text.slice(0, pos);
+                        if (pos <= 0) {
+                            deleting = false;
+                            index++;
+                            heroTimer = setTimeout(tick, 320);
+                            return;
+                        }
+                        heroTimer = setTimeout(tick, 35);
+                    }
                 }
+                tick();
+            }
+
+            function setHero(strings) {
+                if (!heroEl) {
+                    var current = document.querySelector('.typed-text-output');
+                    if (!current) { return; }
+                    // take the element over from typed.js so its delayed init does not fight us
+                    current.className = current.className.replace('typed-text-output', 'mode-typed');
+                    heroEl = current;
+                }
+                startTyping(strings);
             }
 
             function setFilter(barId, value) {
