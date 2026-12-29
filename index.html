@@ -168,6 +168,60 @@
         [data-skill-card].is-filtered-out {
             display: none !important;
         }
+
+        /* Portfolio mode switch */
+        .mode-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+        }
+
+        .mode-switch-label {
+            font-size: .72rem;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, .75);
+            margin-right: .2rem;
+        }
+
+        .mode-btn {
+            border: 1px solid rgba(255, 255, 255, .8);
+            background: transparent;
+            color: #fff;
+            border-radius: 999px;
+            padding: .35rem 1rem;
+            font-size: .85rem;
+            font-weight: 500;
+            line-height: 1.3;
+            cursor: pointer;
+            transition: background-color .2s ease, color .2s ease;
+        }
+
+        .mode-btn:hover {
+            background: rgba(255, 255, 255, .18);
+        }
+
+        .mode-btn.is-active {
+            background: #fff;
+            color: #0BCEAF;
+            border-color: #fff;
+        }
+
+        body.mode-node [data-mode-hide~="node"],
+        body.mode-java [data-mode-hide~="java"] {
+            display: none !important;
+        }
+
+        body.mode-node #portfolio-filters .filter-btn[data-filter-value="java"],
+        body.mode-java #portfolio-filters .filter-btn[data-filter-value="node"],
+        body.mode-node #portfolio-filters .filter-btn[data-filter-value="all"],
+        body.mode-java #portfolio-filters .filter-btn[data-filter-value="all"],
+        body.mode-node #skill-filters .filter-btn[data-filter-value="java"],
+        body.mode-java #skill-filters .filter-btn[data-filter-value="node"],
+        body.mode-node #skill-filters .filter-btn[data-filter-value="all"],
+        body.mode-java #skill-filters .filter-btn[data-filter-value="all"] {
+            display: none !important;
+        }
     </style>
 </head>
 
@@ -240,8 +294,13 @@
                         <h1 class="typed-text-output d-inline font-weight-lighter text-white mb-0"></h1>
                     </div>
                     <div class="typed-text d-none">Full Stack Developer | Next.js & Angular | Java Spring</div>
-                    <div class="d-flex align-items-center justify-content-center justify-content-lg-start pt-5 hero-enter hero-enter--4">
-                        <a href="Ahmed%20Walid.pdf" download="Ahmed-Walid-CV.pdf" class="btn btn-outline-light mr-5">Download CV</a>
+                    <div class="d-flex align-items-center justify-content-center justify-content-lg-start pt-5 hero-enter hero-enter--4 flex-wrap">
+                        <a id="cv-download" href="Ahmed%20Walid.pdf" download="Ahmed-Walid-CV.pdf" class="btn btn-outline-light mr-4 mb-2">Download CV</a>
+                        <div class="mode-switch mb-2" role="group" aria-label="Portfolio mode">
+                            <span class="mode-switch-label">Mode</span>
+                            <button type="button" class="mode-btn" data-mode="node" aria-pressed="false">Node</button>
+                            <button type="button" class="mode-btn" data-mode="java" aria-pressed="false">Java</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -262,7 +321,7 @@
                     <img class="img-fluid rounded w-100" src="img/Ahmed_Walid.jpg" alt="Ahmed Walid">
                 </div>
                 <div class="col-lg-7">
-                    <h4 class="mb-4">Full Stack Developer | Node.js, React & Next.js</h4>
+                    <h4 class="mb-4" id="about-role">Full Stack Developer | Node.js, React & Next.js</h4>
                     <!-- <p>Tempor eos dolore amet tempor dolor tempor. Dolore ea magna sit amet dolor eirmod. Eos ipsum est tempor dolor. Clita lorem kasd sed ea lorem diam ea lorem eirmod duo sit ipsum. Amet dolor stet lorem diam dolor justo et dolor dolor dolor</p> -->
                     <div class="row mb-3">
                         <div class="col-sm-6 py-2">
@@ -336,7 +395,7 @@
 </div>
 
 
-<div class="position-relative mb-4">
+<div class="position-relative mb-4" data-mode-hide="node">
     <i class="far fa-dot-circle text-primary position-absolute"
         style="top: 2px; left: -32px;"></i>
 
@@ -1255,6 +1314,102 @@ function topFunction() {
                     apply();
                 });
             });
+        })();
+    </script>
+    <script>
+        (function () {
+            var MODES = {
+                none: {
+                    title: 'Portfolio — Ahmed Walid',
+                    hero: ['Full Stack Developer', 'Next.js & Angular', 'Java Spring'],
+                    role: 'Full Stack Developer | Node.js, React & Next.js',
+                    cv: { href: 'Ahmed%20Walid.pdf', download: 'Ahmed-Walid-CV.pdf' },
+                    project: 'all',
+                    skill: 'all'
+                },
+                node: {
+                    title: 'Portfolio — Ahmed Walid | Node.js & React',
+                    hero: ['Full Stack Developer', 'Node.js & React', 'Express · PostgreSQL'],
+                    role: 'Full Stack Developer | Node.js, Express & React',
+                    cv: { href: 'Ahmed-Walid-Full-Stack-Node-React.pdf', download: 'Ahmed-Walid-Full-Stack-Node-React.pdf' },
+                    project: 'node',
+                    skill: 'node'
+                },
+                java: {
+                    title: 'Portfolio — Ahmed Walid | Java & Spring Boot',
+                    hero: ['Full Stack Developer', 'Java & Spring Boot', 'Angular'],
+                    role: 'Full Stack Developer | Java, Spring Boot & Angular',
+                    cv: { href: 'Ahmed-Walid-Java-Backend.pdf', download: 'Ahmed-Walid-Java-Backend.pdf' },
+                    project: 'java',
+                    skill: 'java'
+                }
+            };
+
+            var modeButtons = Array.prototype.slice.call(document.querySelectorAll('.mode-btn'));
+            var cvLink = document.getElementById('cv-download');
+            var aboutRole = document.getElementById('about-role');
+
+            function setHero(strings) {
+                var current = document.querySelector('.typed-text-output');
+                if (!current) { return; }
+                var fresh = document.createElement('h1');
+                fresh.className = current.className;
+                current.parentNode.replaceChild(fresh, current);
+                if (window.Typed) {
+                    new window.Typed(fresh, {
+                        strings: strings,
+                        typeSpeed: 65,
+                        backSpeed: 50,
+                        backDelay: 480,
+                        startDelay: 0,
+                        smartBackspace: true,
+                        loop: true,
+                        contentType: null
+                    });
+                } else {
+                    fresh.textContent = strings[0];
+                }
+            }
+
+            function setFilter(barId, value) {
+                var button = document.querySelector('#' + barId + ' .filter-btn[data-filter-value="' + value + '"]');
+                if (button) { button.click(); }
+            }
+
+            function apply(mode, updateUrl) {
+                var conf = MODES[mode] || MODES.none;
+                document.body.classList.remove('mode-node', 'mode-java');
+                if (mode === 'node' || mode === 'java') {
+                    document.body.classList.add('mode-' + mode);
+                }
+                document.title = conf.title;
+                if (aboutRole) { aboutRole.textContent = conf.role; }
+                if (cvLink) {
+                    cvLink.setAttribute('href', conf.cv.href);
+                    cvLink.setAttribute('download', conf.cv.download);
+                }
+                modeButtons.forEach(function (button) {
+                    var active = button.getAttribute('data-mode') === mode;
+                    button.classList.toggle('is-active', active);
+                    button.setAttribute('aria-pressed', active ? 'true' : 'false');
+                });
+                setFilter('portfolio-filters', conf.project);
+                setFilter('skill-filters', conf.skill);
+                setHero(conf.hero);
+                if (updateUrl) {
+                    var url = window.location.pathname + (mode === 'none' ? '' : '?stack=' + mode);
+                    window.history.replaceState({ stack: mode }, '', url);
+                }
+            }
+
+            modeButtons.forEach(function (button) {
+                button.addEventListener('click', function () {
+                    apply(button.getAttribute('data-mode'), true);
+                });
+            });
+
+            var requested = new URLSearchParams(window.location.search).get('stack');
+            apply(requested === 'node' || requested === 'java' ? requested : 'none', false);
         })();
     </script>
     <script src="js/enhance.js?v=1"></script>
